@@ -1,0 +1,31 @@
+{
+  "project_id": 4,
+  "project_name": "financier-packages",
+  "last_synced": "2025-09-08T21:24:37.111974",
+  "rules": [
+    {
+      "rule": "Don't edit any files without user approval",
+      "type": "behavior",
+      "enforcement": "block",
+      "applies_to": [
+        "edit_file",
+        "search_replace",
+        "write"
+      ],
+      "priority": 10,
+      "action": "edit",
+      "condition": "require_approval"
+    },
+    {
+      "rule": "Create files only upon explicit request",
+      "type": "constraint",
+      "enforcement": "block",
+      "applies_to": [
+        "write",
+        "create_file"
+      ],
+      "priority": 9,
+      "constraint": "none"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "project_id": 4,
   "project_name": "financier-packages",
-  "last_synced": "2025-09-08T21:24:37.111974",
+  "last_synced": "2025-09-08T22:31:37.584265",
   "rules": [
     {
       "rule": "Don't edit any files without user approval",
@@ -26,6 +26,15 @@
       ],
       "priority": 9,
       "constraint": "none"
+    },
+    {
+      "rule": "Ensure we always use the most current version of packages when adding new dependencies",
+      "type": "behavior",
+      "enforcement": "warn",
+      "applies_to": [],
+      "priority": 1,
+      "action": "unknown",
+      "condition": "always"
     }
   ]
 }

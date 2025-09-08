@@ -5,8 +5,8 @@ These rules are synchronized from the Context Server when explicitly requested.
 
 **Project:** financier-packages  
 **Description:** Shared packages and utilities for the financier project  
-**Last Updated:** 2025-09-08 21:24:37 UTC  
-**Total Rules:** 2
+**Last Updated:** 2025-09-08 22:31:37 UTC  
+**Total Rules:** 3
 
 ---
 
@@ -25,6 +25,18 @@ These rules are synchronized from the Context Server when explicitly requested.
 **Action:** edit
 
 **Condition:** require_approval
+
+---
+
+#### Ensure we always use the most current version of packages when adding new dependencies
+
+**Enforcement Level:** warn
+
+**Priority:** 1
+
+**Action:** unknown
+
+**Condition:** always
 
 ---
 

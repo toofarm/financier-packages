@@ -4,6 +4,7 @@ export * from './constants';
 export * from './api/client';
 export * from './utils';
 export * from './hooks';
+export * from './styles';
 
 // Re-export commonly used items for convenience
 export { api as defaultApi } from './api/client';
@@ -15,3 +16,8 @@ export {
   calculateTotalBalance,
 } from './utils';
 export { useAuth, useAccounts, useTransactions, useCategories } from './hooks';
+
+// Re-export styled components
+export { Button, Card, Input } from './styles/components';
+export { defaultTheme, darkTheme } from './styles/themes';
+export { spacing, colors, typography } from './styles/tokens';

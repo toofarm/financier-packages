@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Custom CSS variables for theme switching */
+:root {
+  --color-primary: theme('colors.primary.500');
+  --color-secondary: theme('colors.secondary.500');
+  --color-success: theme('colors.success.500');
+  --color-warning: theme('colors.warning.500');
+  --color-error: theme('colors.error.500');
+
+  --color-background: theme('colors.white');
+  --color-foreground: theme('colors.secondary.900');
+  --color-muted: theme('colors.secondary.100');
+  --color-border: theme('colors.secondary.200');
+
+  --spacing-xs: theme('spacing.xs');
+  --spacing-sm: theme('spacing.sm');
+  --spacing-md: theme('spacing.md');
+  --spacing-lg: theme('spacing.lg');
+  --spacing-xl: theme('spacing.xl');
+
+  --border-radius-sm: theme('borderRadius.sm');
+  --border-radius-md: theme('borderRadius.md');
+  --border-radius-lg: theme('borderRadius.lg');
+
+  --shadow-sm: theme('boxShadow.sm');
+  --shadow-md: theme('boxShadow.md');
+  --shadow-lg: theme('boxShadow.lg');
+
+  --font-size-sm: theme('fontSize.sm.0');
+  --font-size-base: theme('fontSize.base.0');
+  --font-size-lg: theme('fontSize.lg.0');
+
+  --font-weight-normal: theme('fontWeight.normal');
+  --font-weight-medium: theme('fontWeight.medium');
+  --font-weight-semibold: theme('fontWeight.semibold');
+  --font-weight-bold: theme('fontWeight.bold');
+}
+
+/* Dark theme variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: theme('colors.secondary.900');
+    --color-foreground: theme('colors.secondary.50');
+    --color-muted: theme('colors.secondary.800');
+    --color-border: theme('colors.secondary.700');
+  }
+}
+
+/* Base component styles */
+@layer components {
+  .btn-primary {
+    @apply bg-primary-500 text-white hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-100 text-secondary-700 hover:bg-secondary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+
+  .card {
+    @apply bg-white rounded-lg border border-secondary-200 shadow-sm;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 border border-secondary-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500;
+  }
+
+  .input-error {
+    @apply border-error-500 focus:ring-error-500 focus:border-error-500;
+  }
+}

@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { API_CONFIG, API_ENDPOINTS, HTTP_STATUS } from '../constants';
+import { getTokenStorage, type TokenStorage } from '../storage';
 import type {
   User,
   Account,
@@ -26,8 +27,9 @@ export class FinancierAPI {
   private client: AxiosInstance;
   private accessToken: string | null = null;
   private refreshToken: string | null = null;
+  private storage: TokenStorage;
 
-  constructor(baseURL?: string) {
+  constructor(baseURL?: string, storage?: TokenStorage) {
     this.client = axios.create({
       baseURL: baseURL || API_CONFIG.BASE_URL,
       timeout: API_CONFIG.TIMEOUT,
@@ -36,7 +38,26 @@ export class FinancierAPI {
       },
     });
 
+    // Use provided storage or default
+    this.storage = storage || getTokenStorage();
+
+    // Load tokens from storage if available
+    this.loadTokensFromStorage();
+
     this.setupInterceptors();
+  }
+
+  private async loadTokensFromStorage(): Promise<void> {
+    try {
+      const accessToken = await Promise.resolve(this.storage.getAccessToken());
+      const refreshToken = await Promise.resolve(this.storage.getRefreshToken());
+      if (accessToken && refreshToken) {
+        this.accessToken = accessToken;
+        this.refreshToken = refreshToken;
+      }
+    } catch (error) {
+      console.warn('Failed to load tokens from storage:', error);
+    }
   }
 
   private setupInterceptors() {
@@ -85,7 +106,7 @@ export class FinancierAPI {
       credentials
     );
 
-    this.setTokens(response.data.access, response.data.refresh);
+    await this.setTokens(response.data.access, response.data.refresh);
     return response.data;
   }
 
@@ -112,31 +133,37 @@ export class FinancierAPI {
       { refresh: this.refreshToken }
     );
 
+    // Update access token in memory and storage
     this.accessToken = response.data.access;
+    await Promise.resolve(this.storage.setAccessToken(response.data.access));
   }
 
-  logout(): void {
-    this.clearTokens();
+  async logout(): Promise<void> {
+    await this.clearTokens();
   }
 
-  private setTokens(access: string, refresh: string): void {
+  private async setTokens(access: string, refresh: string): Promise<void> {
     this.accessToken = access;
     this.refreshToken = refresh;
 
-    // Store in localStorage for persistence
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('access_token', access);
-      localStorage.setItem('refresh_token', refresh);
+    // Store in platform-appropriate storage
+    try {
+      await Promise.resolve(this.storage.setAccessToken(access));
+      await Promise.resolve(this.storage.setRefreshToken(refresh));
+    } catch (error) {
+      console.warn('Failed to store tokens:', error);
+      // Still keep tokens in memory even if storage fails
     }
   }
 
-  private clearTokens(): void {
+  private async clearTokens(): Promise<void> {
     this.accessToken = null;
     this.refreshToken = null;
 
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('access_token');
-      localStorage.removeItem('refresh_token');
+    try {
+      await Promise.resolve(this.storage.clearTokens());
+    } catch (error) {
+      console.warn('Failed to clear tokens from storage:', error);
     }
   }
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { api } from '../api/client';
 import type {
@@ -63,8 +65,8 @@ export function useAuth() {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    api.logout();
+  const logout = useCallback(async () => {
+    await api.logout();
     setUser(null);
     setIsAuthenticated(false);
   }, []);

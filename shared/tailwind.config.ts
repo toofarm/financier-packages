@@ -1,6 +1,4 @@
-import type { Config } from 'tailwindcss';
-
-const config: Config = {
+export default {
   content: [
     './src/**/*.{js,ts,jsx,tsx}',
     // Include paths for web and mobile apps
@@ -116,5 +114,3 @@ const config: Config = {
     translate: false,
   },
 };
-
-export default config;

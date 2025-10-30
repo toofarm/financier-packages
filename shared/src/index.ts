@@ -5,6 +5,7 @@ export * from './api/client';
 export * from './utils';
 export * from './hooks';
 export * from './styles';
+export * from './storage';
 
 // Re-export commonly used items for convenience
 export { api as defaultApi } from './api/client';

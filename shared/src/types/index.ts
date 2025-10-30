@@ -17,9 +17,8 @@ declare global {
   // For environments where process is not defined, allow it as any
   // (e.g., browser builds that polyfill process)
   // eslint-disable-next-line no-var
-  var process: NodeJS.Process | undefined;
+  var process: NodeJS.Process;
 }
-
 
 // Core API types matching Django models
 export interface User {
@@ -47,12 +46,12 @@ export interface UserProfile {
   notification_preferences: Record<string, any>;
 }
 
-export type AccountType = 
-  | 'checking' 
-  | 'savings' 
-  | 'credit_card' 
-  | 'investment' 
-  | 'loan' 
+export type AccountType =
+  | 'checking'
+  | 'savings'
+  | 'credit_card'
+  | 'investment'
+  | 'loan'
   | 'other';
 
 export interface Account {
@@ -102,7 +101,11 @@ export interface Subcategory {
 }
 
 export type TransactionType = 'income' | 'expense' | 'transfer' | 'adjustment';
-export type TransactionStatus = 'pending' | 'completed' | 'cancelled' | 'failed';
+export type TransactionStatus =
+  | 'pending'
+  | 'completed'
+  | 'cancelled'
+  | 'failed';
 
 export interface Transaction {
   id: number;
@@ -188,15 +191,21 @@ export interface BudgetCategory {
   updated_at: string;
 }
 
-export type ReportType = 
-  | 'income_expense' 
-  | 'category_breakdown' 
-  | 'budget_analysis' 
-  | 'cash_flow' 
-  | 'net_worth' 
+export type ReportType =
+  | 'income_expense'
+  | 'category_breakdown'
+  | 'budget_analysis'
+  | 'cash_flow'
+  | 'net_worth'
   | 'custom';
 
-export type ReportPeriod = 'daily' | 'weekly' | 'monthly' | 'quarterly' | 'yearly' | 'custom';
+export type ReportPeriod =
+  | 'daily'
+  | 'weekly'
+  | 'monthly'
+  | 'quarterly'
+  | 'yearly'
+  | 'custom';
 
 export interface Report {
   id: number;
@@ -213,7 +222,11 @@ export interface Report {
   updated_at: string;
 }
 
-export type SubcategoryRuleType = 'keyword' | 'merchant' | 'amount_range' | 'regex';
+export type SubcategoryRuleType =
+  | 'keyword'
+  | 'merchant'
+  | 'amount_range'
+  | 'regex';
 
 export interface SubcategoryRule {
   id: number;
@@ -278,7 +291,8 @@ export interface CreateTransactionRequest {
   location?: string;
 }
 
-export interface UpdateTransactionRequest extends Partial<CreateTransactionRequest> {
+export interface UpdateTransactionRequest
+  extends Partial<CreateTransactionRequest> {
   id: number;
 }
 

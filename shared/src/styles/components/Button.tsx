@@ -15,12 +15,15 @@ export const Button: React.FC<ButtonProps> = ({
     className = '',
     ...props
 }) => {
-    const baseStyles = 'font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2';
+    const baseStyles = 'font-medium rounded-md transition-colors focus:outline-none'
+        + 'focus:ring-2 focus:ring-offset-2 hover:cursor-pointer';
 
     const variantStyles = {
-        primary: 'bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-500',
-        secondary: 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200 focus:ring-secondary-500',
-        outline: 'border border-secondary-300 text-secondary-700 hover:bg-secondary-50 focus:ring-secondary-500',
+        primary: 'bg-primary-500 text-white hover:bg-primary-600 hover:pointer focus:ring-primary-500',
+        secondary: 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200 hover:pointer focus:ring-secondary-500',
+        outline: 'border border-secondary-300 text-secondary-700 hover:bg-secondary-50' +
+            ' hover:pointer' +
+            'focus:ring-secondary-500',
     };
 
     const sizeStyles = {
@@ -32,7 +35,7 @@ export const Button: React.FC<ButtonProps> = ({
     const combinedClassName = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
     return (
-        <button className={combinedClassName} {...props}>
+        <button className={`${combinedClassName} hover:cursor-pointer`} {...props}>
             {children}
         </button>
     );

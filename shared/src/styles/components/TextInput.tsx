@@ -10,6 +10,7 @@ export const Input: React.FC<InputProps> = ({
     label,
     error,
     helperText,
+    name,
     className = '',
     ...props
 }) => {
@@ -27,9 +28,13 @@ export const Input: React.FC<InputProps> = ({
                     {label}
                 </label>
             )}
-            <input className={inputStyles} {...props} />
+            <input
+                type={props.type ?? 'text'}
+                id={name}
+                name={name}
+                className={`${inputStyles} text-gray-700`} {...props} />
             {error && (
-                <p className="mt-1 text-sm text-error-600">{error}</p>
+                <p className="mt-1 text-sm text-red-600">{error}</p>
             )}
             {helperText && !error && (
                 <p className="mt-1 text-sm text-secondary-500">{helperText}</p>

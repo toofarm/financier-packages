@@ -50,7 +50,9 @@ export class FinancierAPI {
   private async loadTokensFromStorage(): Promise<void> {
     try {
       const accessToken = await Promise.resolve(this.storage.getAccessToken());
-      const refreshToken = await Promise.resolve(this.storage.getRefreshToken());
+      const refreshToken = await Promise.resolve(
+        this.storage.getRefreshToken()
+      );
       if (accessToken && refreshToken) {
         this.accessToken = accessToken;
         this.refreshToken = refreshToken;
